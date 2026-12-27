@@ -26,7 +26,9 @@ class Solution:
         if max(matchsticks)>side: return False #if there's any matchstick bigger than ideal equal length of rach side of the square -> FALSE
         square=[0]*4 #let's group them into 4 groups
         matchsticks.sort(reverse=True) #this is required to get over TLE.
-        #If we have all smaller matchsticks in the end, it helps reduce overall comparisions in extreme cases.
+        #We place bigger sticks first, cause bigger sticks can go in only so many places, eg: if side is 10, a 8 size stick can only go in places 
+        #that allow 8 on the other side, say 2 it can go in multiple places so that leads a lot more branching in backtracking
+        #so if bigger sticks arrives latter, that will lead to earlier smaller sticks getting rearranged a lot more
         return backtrack(0)
 
 
