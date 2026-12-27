@@ -1,6 +1,7 @@
 class Solution:
     def confusingNumberII(self, n: int) -> int:
-        #Use DFS - build numbers using only rotatable digits (0,1,6,8,9), count the ones whose rotation differs
+        #Method 1 - Brute force - 1 to n, check if they are confusing
+        #Method 2 - DFS - build numbers using only rotatable digits (0,1,6,8,9), count the ones whose rotation differs
         #TC O(5^d * d) - d = number of digits in n: 5 choices per digit, rotating each costs O(d)
         #SC O(d) recursion depth
         rotate={0:0,1:1,6:9,8:8,9:6}
